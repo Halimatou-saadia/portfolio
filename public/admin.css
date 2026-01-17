@@ -1,0 +1,45 @@
+/* Centralized Admin Styles — overrides and unified look for admin pages */
+:root{
+  --admin-bg: #ffffff;
+  --admin-panel-bg:#fff;
+  --admin-accent: #ff7a00;
+  --admin-muted: #666;
+  --admin-danger: #dc3545;
+}
+
+/* Ensure admin containers match public spacing */
+.admin-container{ max-width:1200px; margin:0 auto; padding:0 2rem; }
+
+/* Cards / tiles */
+.menu-card{ display:flex; flex-direction:column; background:var(--admin-panel-bg); padding:2rem; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.05); }
+.menu-card h3{ margin:0 0 .5rem; }
+.menu-card p{ color:var(--admin-muted); margin:0 0 1rem; }
+
+/* Buttons in tiles */
+.menu-card a.btn{ margin-top:auto; align-self:center; padding:.9rem 1.5rem; min-width:180px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.08); text-align:center; }
+.menu-card a.btn.btn-primary{ background:var(--admin-accent); color:#fff; }
+.menu-card a.btn.btn-primary:hover{ background:#ff9933; transform:translateY(-2px); }
+.menu-card a.btn.btn-secondary{ background:#6c757d; color:#fff; }
+.menu-card a.btn.btn-secondary.logout-btn{ background:var(--admin-danger); }
+
+/* Plain links inside cards should look like buttons and orange */
+.menu-card a:not(.btn){ color:var(--admin-accent); text-decoration:none; font-weight:700; padding:.35rem .6rem; border-radius:6px; }
+.menu-card a:not(.btn):hover{ background:var(--admin-accent); color:#fff; }
+
+/* Forms and inputs */
+.form-container, .form-section{ background:#fff; padding:2rem; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.04); }
+.form-group input[type=file]{ padding:.6rem; border:2px dashed #ccc; border-radius:6px; width:100%; }
+
+/* Standardize action buttons across admin */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.6rem 1rem; font-size:1rem; line-height:1; min-height:44px; border-radius:6px; border:none; cursor:pointer; text-decoration:none;}
+.btn-primary{ background:var(--admin-accent); color:#fff; }
+.btn-primary:hover{ background:#ff9933; }
+.btn-secondary{ background:#6c757d; color:#fff; }
+
+/* Utility */
+.ml-small{ margin-left:.5rem!important; }
+.back-link{ color:var(--admin-accent); text-decoration:none; font-weight:700; }
+.back-link:hover{ text-decoration:underline; }
+
+/* Responsive */
+@media(max-width:600px){ .menu-card a.btn{ width:100%; min-width:0; } }
